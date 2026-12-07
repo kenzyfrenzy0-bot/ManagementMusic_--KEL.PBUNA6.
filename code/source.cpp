@@ -1,14 +1,12 @@
 
 #include "Music.h"
 
-// ================= CREATE LIST =================
 
 void createList(ListArtist &LA, ListAlbum &LB) {
     LA.first = NULL;
     LB.first = NULL;
 }
 
-// ================= SEARCH ARTIST =================
 
 Artist* searchArtist(ListArtist LA, string nama) {
     Artist *P = LA.first;
@@ -23,7 +21,6 @@ Artist* searchArtist(ListArtist LA, string nama) {
     return NULL;
 }
 
-// ================= SEARCH TRACK =================
 
 Track* searchTrack(Artist *A, string judul) {
     if (A == NULL) return NULL;
@@ -39,8 +36,6 @@ Track* searchTrack(Artist *A, string judul) {
 
     return NULL;
 }
-
-// ================= ARTIST =================
 
 void insertArtist(ListArtist &LA) {
     string nama;
@@ -90,7 +85,6 @@ void showArtist(ListArtist LA) {
     }
 }
 
-// ================= CEK TRACK DI ALBUM =================
 
 bool trackDipakai(ListAlbum LB, Track *T) {
     Album *A = LB.first;
@@ -112,7 +106,6 @@ bool trackDipakai(ListAlbum LB, Track *T) {
     return false;
 }
 
-// ================= DELETE ARTIST =================
 
 void deleteArtist(ListArtist &LA, ListAlbum LB) {
     string nama;
@@ -161,7 +154,6 @@ void deleteArtist(ListArtist &LA, ListAlbum LB) {
     cout << "Artist berhasil dihapus!\n";
 }
 
-// ================= PILIH ARTIST =================
 
 Artist* pilihArtist(ListArtist LA) {
     showArtist(LA);
@@ -184,7 +176,6 @@ Artist* pilihArtist(ListArtist LA) {
     return A;
 }
 
-// ================= INPUT TRACK =================
 
 void insertTrack(Artist *A) {
     string judul, genre;
@@ -232,7 +223,6 @@ void insertTrack(Artist *A) {
     cout << "Lagu berhasil ditambahkan!\n";
 }
 
-// ================= SHOW TRACK ARTIST =================
 
 void showTrack(Artist *A) {
     if (A == NULL) return;
@@ -256,7 +246,6 @@ void showTrack(Artist *A) {
     }
 }
 
-// ================= DELETE TRACK =================
 
 void deleteTrack(Artist *A, ListAlbum LB) {
     string judul;
@@ -293,7 +282,6 @@ void deleteTrack(Artist *A, ListAlbum LB) {
     cout << "Lagu berhasil dihapus!\n";
 }
 
-// ================= MENU LAGU ARTIST =================
 
 void menuTrack(Artist *A, ListAlbum LB) {
     int pilihan;
@@ -333,7 +321,6 @@ void menuTrack(Artist *A, ListAlbum LB) {
     } while (pilihan != 0);
 }
 
-// ================= MENU ARTIST =================
 
 void menuArtist(ListArtist &LA, ListAlbum LB) {
     int pilihan;
@@ -383,7 +370,6 @@ void menuArtist(ListArtist &LA, ListAlbum LB) {
     } while (pilihan != 0);
 }
 
-// ================= SEARCH ALBUM =================
 
 Album* searchAlbum(ListAlbum LB, string judul) {
     Album *P = LB.first;
@@ -399,7 +385,6 @@ Album* searchAlbum(ListAlbum LB, string judul) {
     return NULL;
 }
 
-// ================= INPUT ALBUM =================
 
 Album* insertAlbum(ListAlbum &LB) {
     string judul;
@@ -441,7 +426,6 @@ Album* insertAlbum(ListAlbum &LB) {
     return P;
 }
 
-// ================= SHOW ALBUM =================
 
 void showAlbum(ListAlbum LB) {
     Album *P = LB.first;
@@ -462,7 +446,6 @@ void showAlbum(ListAlbum LB) {
     }
 }
 
-// ================= PILIH ALBUM =================
 
 Album* pilihAlbum(ListAlbum LB) {
     string judul;
@@ -485,7 +468,6 @@ Album* pilihAlbum(ListAlbum LB) {
     return A;
 }
 
-// ================= TAMBAHKAN LAGU KE ALBUM =================
 
 void tambahLaguAlbum(Album *A, Artist *Art, Track *T) {
     AlbumTrack *P = A->firstTrack;
@@ -520,7 +502,6 @@ void tambahLaguAlbum(Album *A, Artist *Art, Track *T) {
     cout << "Lagu berhasil dimasukkan ke Album!\n";
 }
 
-// ================= SEARCH LAGU =================
 
 void searchLaguAlbum(Album *A, ListArtist LA) {
     string nama, judul;
@@ -554,7 +535,6 @@ void searchLaguAlbum(Album *A, ListArtist LA) {
     tambahLaguAlbum(A, Art, T);
 }
 
-// ================= SHOW SEMUA ARTIST DAN LAGU =================
 
 void showSemuaLagu(ListArtist LA) {
     Artist *A = LA.first;
@@ -587,7 +567,6 @@ void showSemuaLagu(ListArtist LA) {
     }
 }
 
-// ================= PILIH LAGU DARI DAFTAR =================
 
 void pilihDariDaftar(Album *A, ListArtist LA) {
     showSemuaLagu(LA);
@@ -621,7 +600,6 @@ void pilihDariDaftar(Album *A, ListArtist LA) {
     tambahLaguAlbum(A, Art, T);
 }
 
-// ================= SHOW LAGU ALBUM =================
 
 void showLaguAlbum(Album *A) {
     AlbumTrack *P = A->firstTrack;
@@ -644,7 +622,6 @@ void showLaguAlbum(Album *A) {
     }
 }
 
-// ================= DELETE LAGU DARI ALBUM =================
 
 void deleteLaguAlbum(Album *A) {
     string nama, judul;
@@ -681,7 +658,6 @@ void deleteLaguAlbum(Album *A) {
     cout << "Lagu berhasil dihapus dari Album!\n";
 }
 
-// ================= DELETE ALBUM =================
 
 void deleteAlbum(ListAlbum &LB) {
     string judul;
@@ -719,7 +695,6 @@ void deleteAlbum(ListAlbum &LB) {
     cout << "Album berhasil dihapus!\n";
 }
 
-// ================= MENU KELOLA ALBUM =================
 
 void menuKelolaAlbum(Album *A, ListArtist LA) {
     int pilihan;
@@ -764,7 +739,6 @@ void menuKelolaAlbum(Album *A, ListArtist LA) {
     } while (pilihan != 0);
 }
 
-// ================= MENU ALBUM =================
 
 void menuAlbum(ListAlbum &LB, ListArtist LA) {
     int pilihan;
@@ -820,7 +794,6 @@ void menuAlbum(ListAlbum &LB, ListArtist LA) {
     } while (pilihan != 0);
 }
 
-// ================= DELETE ALL =================
 
 void deleteAll(ListArtist &LA, ListAlbum &LB) {
     while (LB.first != NULL) {
