@@ -1,4 +1,3 @@
-
 #include "Music.h"
 
 
@@ -41,7 +40,7 @@ void insertArtist(ListArtist &LA) {
     string nama;
 
     cout << "Nama Artist: ";
-    getline(cin, nama);
+    cin >> nama;
 
     if (searchArtist(LA, nama) != NULL) {
         cout << "Artist sudah tersedia!\n";
@@ -111,7 +110,7 @@ void deleteArtist(ListArtist &LA, ListAlbum LB) {
     string nama;
 
     cout << "Nama Artist: ";
-    getline(cin, nama);
+    cin >> nama;
 
     Artist *P = LA.first;
     Artist *prev = NULL;
@@ -165,7 +164,7 @@ Artist* pilihArtist(ListArtist LA) {
     string nama;
 
     cout << "Pilih Artist: ";
-    getline(cin, nama);
+    cin >> nama;
 
     Artist *A = searchArtist(LA, nama);
 
@@ -182,7 +181,7 @@ void insertTrack(Artist *A) {
     int durasi;
 
     cout << "Judul Lagu: ";
-    getline(cin, judul);
+    cin >> judul;
 
     if (searchTrack(A, judul) != NULL) {
         cout << "Lagu sudah tersedia!\n";
@@ -190,11 +189,10 @@ void insertTrack(Artist *A) {
     }
 
     cout << "Genre: ";
-    getline(cin, genre);
+    cin >> genre;
 
     cout << "Durasi (detik): ";
     cin >> durasi;
-    cin.ignore();
 
     if (durasi <= 0) {
         cout << "Durasi tidak valid!\n";
@@ -251,7 +249,7 @@ void deleteTrack(Artist *A, ListAlbum LB) {
     string judul;
 
     cout << "Judul Lagu: ";
-    getline(cin, judul);
+    cin >> judul;
 
     Track *P = A->firstTrack;
     Track *prev = NULL;
@@ -296,7 +294,6 @@ void menuTrack(Artist *A, ListAlbum LB) {
         cout << "Pilih: ";
 
         cin >> pilihan;
-        cin.ignore();
 
         switch (pilihan) {
             case 1:
@@ -335,7 +332,6 @@ void menuArtist(ListArtist &LA, ListAlbum LB) {
         cout << "Pilih: ";
 
         cin >> pilihan;
-        cin.ignore();
 
         switch (pilihan) {
             case 1:
@@ -391,7 +387,7 @@ Album* insertAlbum(ListAlbum &LB) {
     int tahun;
 
     cout << "Nama Album: ";
-    getline(cin, judul);
+    cin >> judul;
 
     if (searchAlbum(LB, judul) != NULL) {
         cout << "Album sudah tersedia!\n";
@@ -400,7 +396,6 @@ Album* insertAlbum(ListAlbum &LB) {
 
     cout << "Tahun Rilis: ";
     cin >> tahun;
-    cin.ignore();
 
     Album *P = new Album;
 
@@ -457,7 +452,7 @@ Album* pilihAlbum(ListAlbum LB) {
     }
 
     cout << "Masukkan judul Album: ";
-    getline(cin, judul);
+    cin >> judul;
 
     Album *A = searchAlbum(LB, judul);
 
@@ -511,7 +506,7 @@ void searchLaguAlbum(Album *A, ListArtist LA) {
     showArtist(LA);
 
     cout << "Nama Artist: ";
-    getline(cin, nama);
+    cin >> nama;
 
     Artist *Art = searchArtist(LA, nama);
 
@@ -521,7 +516,7 @@ void searchLaguAlbum(Album *A, ListArtist LA) {
     }
 
     cout << "Judul Lagu: ";
-    getline(cin, judul);
+    cin >> judul;
 
     Track *T = searchTrack(Art, judul);
 
@@ -576,7 +571,7 @@ void pilihDariDaftar(Album *A, ListArtist LA) {
     string nama, judul;
 
     cout << "\nPilih Artist: ";
-    getline(cin, nama);
+    cin >> nama;
 
     Artist *Art = searchArtist(LA, nama);
 
@@ -588,7 +583,7 @@ void pilihDariDaftar(Album *A, ListArtist LA) {
     showTrack(Art);
 
     cout << "Pilih Judul Lagu: ";
-    getline(cin, judul);
+    cin >> judul;
 
     Track *T = searchTrack(Art, judul);
 
@@ -627,10 +622,10 @@ void deleteLaguAlbum(Album *A) {
     string nama, judul;
 
     cout << "Nama Artist: ";
-    getline(cin, nama);
+    cin >> nama;
 
     cout << "Judul Lagu: ";
-    getline(cin, judul);
+    cin >> judul;
 
     AlbumTrack *P = A->firstTrack;
     AlbumTrack *prev = NULL;
@@ -663,7 +658,7 @@ void deleteAlbum(ListAlbum &LB) {
     string judul;
 
     cout << "Judul Album: ";
-    getline(cin, judul);
+    cin >> judul;
 
     Album *P = LB.first;
     Album *prev = NULL;
@@ -710,7 +705,6 @@ void menuKelolaAlbum(Album *A, ListArtist LA) {
         cout << "Pilih: ";
 
         cin >> pilihan;
-        cin.ignore();
 
         switch (pilihan) {
             case 1:
@@ -753,7 +747,6 @@ void menuAlbum(ListAlbum &LB, ListArtist LA) {
         cout << "Pilih: ";
 
         cin >> pilihan;
-        cin.ignore();
 
         switch (pilihan) {
             case 1: {

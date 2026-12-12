@@ -1,4 +1,3 @@
-
 #include "Music.h"
 
 int main() {
@@ -17,7 +16,6 @@ int main() {
         cout << "Pilih Menu: ";
 
         cin >> pilihan;
-        cin.ignore();
 
         switch (pilihan) {
             case 1:
@@ -41,4 +39,3 @@ int main() {
     deleteAll(LA, LB);
 
     return 0;
-}
