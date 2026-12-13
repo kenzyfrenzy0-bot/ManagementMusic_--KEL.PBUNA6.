@@ -1,88 +1,79 @@
-
 #ifndef MUSIC_H
 #define MUSIC_H
 
-#include <iostream>
-#include <string>
-using namespace std;
-
-
-struct Track {
-    string judul;
-    string genre;
+struct Lagu {
+    char judul[100];
     int durasi;
-    Track *next;
+    int jumlahPutar;
+    Lagu *prev;
+    Lagu *next;
 };
 
-struct Artist {
-    string nama;
-    Track *firstTrack;
-    Artist *next;
-};
-
-struct AlbumTrack {
-    Track *lagu;
-    Artist *pemilik;
-    AlbumTrack *next;
+struct ListLagu {
+    Lagu *first;
+    Lagu *last;
 };
 
 struct Album {
-    string judul;
+    char judul[100];
     int tahun;
-    AlbumTrack *firstTrack;
+    ListLagu listLagu;
+    Album *prev;
     Album *next;
-};
-
-struct ListArtist {
-    Artist *first;
 };
 
 struct ListAlbum {
     Album *first;
+    Album *last;
 };
 
+struct Artist {
+    char nama[100];
+    ListAlbum listAlbum;
+    Artist *prev;
+    Artist *next;
+};
 
+struct ListArtist {
+    Artist *first;
+    Artist *last;
+};
 
-void createList(ListArtist &LA, ListAlbum &LB);
+void copyText(char tujuan[], const char sumber[]);
+bool equalText(const char a[], const char b[]);
+void inputText(char hasil[], const char pesan[]);
+int inputAngka(const char pesan[], int minimum);
+void tampilDurasi(int detik);
 
+void createListLagu(ListLagu &L);
+void createListAlbum(ListAlbum &L);
+void createListArtist(ListArtist &L);
 
-Artist* searchArtist(ListArtist LA, string nama);
-void insertArtist(ListArtist &LA);
-void showArtist(ListArtist LA);
-void deleteArtist(ListArtist &LA, ListAlbum LB);
-Artist* pilihArtist(ListArtist LA);
+Artist* createArtist(const char nama[]);
+Album* createAlbum(const char judul[], int tahun);
+Lagu* createLagu(const char judul[], int durasi, int jumlahPutar);
 
+Artist* findArtist(ListArtist L, const char nama[]);
+Album* findAlbum(ListAlbum L, const char judul[]);
+Lagu* findLagu(ListLagu L, const char judul[]);
 
-Track* searchTrack(Artist *A, string judul);
-void insertTrack(Artist *A);
-void showTrack(Artist *A);
-void deleteTrack(Artist *A, ListAlbum LB);
-void menuTrack(Artist *A, ListAlbum LB);
+void insertArtist(ListArtist &L, Artist *P);
+void insertAlbum(ListAlbum &L, Album *P);
+void insertLagu(ListLagu &L, Lagu *P);
 
+void deleteAllLagu(ListLagu &L);
+void deleteAllAlbum(ListAlbum &L);
+void deleteAllArtist(ListArtist &L);
+void deleteLagu(ListLagu &L, Lagu *P);
+void deleteAlbum(ListAlbum &L, Album *P);
+void deleteArtist(ListArtist &L, Artist *P);
 
-void menuArtist(ListArtist &LA, ListAlbum LB);
+void printLagu(ListLagu L);
+void printAlbum(ListAlbum L);
+void printArtist(ListArtist L);
 
-
-Album* searchAlbum(ListAlbum LB, string judul);
-Album* insertAlbum(ListAlbum &LB);
-void showAlbum(ListAlbum LB);
-Album* pilihAlbum(ListAlbum LB);
-void deleteAlbum(ListAlbum &LB);
-
-
-bool trackDipakai(ListAlbum LB, Track *T);
-void tambahLaguAlbum(Album *A, Artist *Art, Track *T);
-void searchLaguAlbum(Album *A, ListArtist LA);
-void showSemuaLagu(ListArtist LA);
-void pilihDariDaftar(Album *A, ListArtist LA);
-void showLaguAlbum(Album *A);
-void deleteLaguAlbum(Album *A);
-
-
-void menuKelolaAlbum(Album *A, ListArtist LA);
-void menuAlbum(ListAlbum &LB, ListArtist LA);
-
-
-void deleteAll(ListArtist &LA, ListAlbum &LB);
+void menuArtist(ListArtist &L);
+void menuAlbum(ListArtist &L);
+void menuLagu(ListArtist &L);
 
 #endif
