@@ -17,7 +17,7 @@ int main() {
         cout << "Pilihan: ";
         cin >> pilihan;
         cin.ignore();
-
+        
         if (pilihan == 1) {
             menuArtist(L);
 
