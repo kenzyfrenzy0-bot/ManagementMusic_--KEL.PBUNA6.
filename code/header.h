@@ -1,12 +1,13 @@
+
 #ifndef MUSIC_H
 #define MUSIC_H
 
 #include <iostream>
-
 using namespace std;
 
 struct Lagu {
     string judul;
+    string genre;
     int durasi;
     int jumlahPutar;
     Lagu* next;
@@ -30,25 +31,26 @@ struct ListArtist {
 };
 
 void createList(ListArtist &L);
+
 Artist* createArtist(string nama);
 Album* createAlbum(string judul, int tahun);
-Lagu* createLagu(string judul, int durasi, int jumlahPutar);
+Lagu* createLagu(string judul, string genre, int durasi, int jumlahPutar);
 
 Artist* findArtist(ListArtist L, string nama);
 Album* findAlbum(Artist* A, string judul);
 Lagu* findLagu(Album* B, string judul);
 
-void insertArtist(ListArtist &L, Artist* A);
-void insertAlbum(Artist* A, Album* B);
-void insertLagu(Album* B, Lagu* C);
+void insertArtist(ListArtist &L, Artist* P);
+void insertAlbum(Artist* A, Album* P);
+void insertLagu(Album* B, Lagu* P);
 
-void deleteArtist(ListArtist &L, string nama);
-void deleteAlbum(Artist* A, string judul);
 void deleteLagu(Album* B, string judul);
+void deleteAlbum(Artist* A, string judul);
+void deleteArtist(ListArtist &L, string nama);
 
-void printArtist(ListArtist L);
-void printAlbum(Artist* A);
-void printLagu(Album* B);
+void printArtist(Artist* A);
+void printAlbum(Album* B);
+void printLagu(Lagu* C);
 void printAll(ListArtist L);
 
 void menuArtist(ListArtist &L);

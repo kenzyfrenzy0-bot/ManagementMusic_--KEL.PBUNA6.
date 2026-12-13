@@ -1,3 +1,4 @@
+
 #include "music.h"
 
 void createList(ListArtist &L) {
@@ -5,39 +6,40 @@ void createList(ListArtist &L) {
 }
 
 Artist* createArtist(string nama) {
-    Artist* A = new Artist;
-    A->nama = nama;
-    A->firstAlbum = nullptr;
-    A->next = nullptr;
-    return A;
+    Artist* P = new Artist;
+    P->nama = nama;
+    P->firstAlbum = nullptr;
+    P->next = nullptr;
+    return P;
 }
 
 Album* createAlbum(string judul, int tahun) {
-    Album* B = new Album;
-    B->judul = judul;
-    B->tahun = tahun;
-    B->firstLagu = nullptr;
-    B->next = nullptr;
-    return B;
+    Album* P = new Album;
+    P->judul = judul;
+    P->tahun = tahun;
+    P->firstLagu = nullptr;
+    P->next = nullptr;
+    return P;
 }
 
-Lagu* createLagu(string judul, int durasi, int jumlahPutar) {
-    Lagu* C = new Lagu;
-    C->judul = judul;
-    C->durasi = durasi;
-    C->jumlahPutar = jumlahPutar;
-    C->next = nullptr;
-    return C;
+Lagu* createLagu(string judul, string genre, int durasi, int jumlahPutar) {
+    Lagu* P = new Lagu;
+    P->judul = judul;
+    P->genre = genre;
+    P->durasi = durasi;
+    P->jumlahPutar = jumlahPutar;
+    P->next = nullptr;
+    return P;
 }
 
 Artist* findArtist(ListArtist L, string nama) {
-    Artist* A = L.first;
+    Artist* P = L.first;
 
-    while (A != nullptr) {
-        if (A->nama == nama) {
-            return A;
+    while (P != nullptr) {
+        if (P->nama == nama) {
+            return P;
         }
-        A = A->next;
+        P = P->next;
     }
 
     return nullptr;
@@ -48,13 +50,13 @@ Album* findAlbum(Artist* A, string judul) {
         return nullptr;
     }
 
-    Album* B = A->firstAlbum;
+    Album* P = A->firstAlbum;
 
-    while (B != nullptr) {
-        if (B->judul == judul) {
-            return B;
+    while (P != nullptr) {
+        if (P->judul == judul) {
+            return P;
         }
-        B = B->next;
+        P = P->next;
     }
 
     return nullptr;
@@ -65,228 +67,213 @@ Lagu* findLagu(Album* B, string judul) {
         return nullptr;
     }
 
-    Lagu* C = B->firstLagu;
+    Lagu* P = B->firstLagu;
 
-    while (C != nullptr) {
-        if (C->judul == judul) {
-            return C;
+    while (P != nullptr) {
+        if (P->judul == judul) {
+            return P;
         }
-        C = C->next;
+        P = P->next;
     }
 
     return nullptr;
 }
 
-void insertArtist(ListArtist &L, Artist* A) {
+void insertArtist(ListArtist &L, Artist* P) {
     if (L.first == nullptr) {
-        L.first = A;
+        L.first = P;
     } else {
-        Artist* temp = L.first;
+        Artist* Q = L.first;
 
-        while (temp->next != nullptr) {
-            temp = temp->next;
+        while (Q->next != nullptr) {
+            Q = Q->next;
         }
 
-        temp->next = A;
+        Q->next = P;
     }
 }
 
-void insertAlbum(Artist* A, Album* B) {
+void insertAlbum(Artist* A, Album* P) {
     if (A == nullptr) {
         return;
     }
 
     if (A->firstAlbum == nullptr) {
-        A->firstAlbum = B;
+        A->firstAlbum = P;
     } else {
-        Album* temp = A->firstAlbum;
+        Album* Q = A->firstAlbum;
 
-        while (temp->next != nullptr) {
-            temp = temp->next;
+        while (Q->next != nullptr) {
+            Q = Q->next;
         }
 
-        temp->next = B;
+        Q->next = P;
     }
 }
 
-void insertLagu(Album* B, Lagu* C) {
+void insertLagu(Album* B, Lagu* P) {
     if (B == nullptr) {
         return;
     }
 
     if (B->firstLagu == nullptr) {
-        B->firstLagu = C;
+        B->firstLagu = P;
     } else {
-        Lagu* temp = B->firstLagu;
+        Lagu* Q = B->firstLagu;
 
-        while (temp->next != nullptr) {
-            temp = temp->next;
+        while (Q->next != nullptr) {
+            Q = Q->next;
         }
 
-        temp->next = C;
+        Q->next = P;
     }
 }
 
 void deleteLagu(Album* B, string judul) {
     if (B == nullptr) {
-        cout << "Album tidak ditemukan.\n";
         return;
     }
 
-    Lagu* temp = B->firstLagu;
-    Lagu* prev = nullptr;
+    Lagu* P = B->firstLagu;
+    Lagu* Q = nullptr;
 
-    while (temp != nullptr && temp->judul != judul) {
-        prev = temp;
-        temp = temp->next;
+    while (P != nullptr && P->judul != judul) {
+        Q = P;
+        P = P->next;
     }
 
-    if (temp == nullptr) {
-        cout << "Lagu tidak ditemukan.\n";
-    } else {
-        if (prev == nullptr) {
-            B->firstLagu = temp->next;
+    if (P != nullptr) {
+        if (Q == nullptr) {
+            B->firstLagu = P->next;
         } else {
-            prev->next = temp->next;
+            Q->next = P->next;
         }
 
-        delete temp;
-        cout << "Lagu berhasil dihapus.\n";
+        delete P;
+        cout << "Lagu berhasil dihapus." << endl;
+    } else {
+        cout << "Lagu tidak ditemukan." << endl;
     }
 }
 
 void deleteAlbum(Artist* A, string judul) {
     if (A == nullptr) {
-        cout << "Artist tidak ditemukan.\n";
         return;
     }
 
-    Album* temp = A->firstAlbum;
-    Album* prev = nullptr;
+    Album* P = A->firstAlbum;
+    Album* Q = nullptr;
 
-    while (temp != nullptr && temp->judul != judul) {
-        prev = temp;
-        temp = temp->next;
+    while (P != nullptr && P->judul != judul) {
+        Q = P;
+        P = P->next;
     }
 
-    if (temp == nullptr) {
-        cout << "Album tidak ditemukan.\n";
-    } else {
-        if (prev == nullptr) {
-            A->firstAlbum = temp->next;
+    if (P != nullptr) {
+        if (Q == nullptr) {
+            A->firstAlbum = P->next;
         } else {
-            prev->next = temp->next;
+            Q->next = P->next;
         }
 
-        Lagu* lagu = temp->firstLagu;
+        Lagu* C = P->firstLagu;
 
-        while (lagu != nullptr) {
-            Lagu* hapus = lagu;
-            lagu = lagu->next;
-            delete hapus;
+        while (C != nullptr) {
+            Lagu* temp = C;
+            C = C->next;
+            delete temp;
         }
 
-        delete temp;
-        cout << "Album dan seluruh lagunya berhasil dihapus.\n";
+        delete P;
+        cout << "Album dan seluruh lagunya berhasil dihapus." << endl;
+    } else {
+        cout << "Album tidak ditemukan." << endl;
     }
 }
 
 void deleteArtist(ListArtist &L, string nama) {
-    Artist* temp = L.first;
-    Artist* prev = nullptr;
+    Artist* P = L.first;
+    Artist* Q = nullptr;
 
-    while (temp != nullptr && temp->nama != nama) {
-        prev = temp;
-        temp = temp->next;
+    while (P != nullptr && P->nama != nama) {
+        Q = P;
+        P = P->next;
     }
 
-    if (temp == nullptr) {
-        cout << "Artist tidak ditemukan.\n";
-    } else {
-        if (prev == nullptr) {
-            L.first = temp->next;
+    if (P != nullptr) {
+        if (Q == nullptr) {
+            L.first = P->next;
         } else {
-            prev->next = temp->next;
+            Q->next = P->next;
         }
 
-        Album* album = temp->firstAlbum;
+        Album* B = P->firstAlbum;
 
-        while (album != nullptr) {
-            Album* hapusAlbum = album;
-            album = album->next;
+        while (B != nullptr) {
+            Album* tempAlbum = B;
+            B = B->next;
 
-            Lagu* lagu = hapusAlbum->firstLagu;
+            Lagu* C = tempAlbum->firstLagu;
 
-            while (lagu != nullptr) {
-                Lagu* hapusLagu = lagu;
-                lagu = lagu->next;
-                delete hapusLagu;
+            while (C != nullptr) {
+                Lagu* tempLagu = C;
+                C = C->next;
+                delete tempLagu;
             }
 
-            delete hapusAlbum;
+            delete tempAlbum;
         }
 
-        delete temp;
-        cout << "Artist beserta seluruh album dan lagunya berhasil dihapus.\n";
+        delete P;
+        cout << "Artist beserta seluruh album dan lagunya berhasil dihapus." << endl;
+    } else {
+        cout << "Artist tidak ditemukan." << endl;
     }
 }
 
-void printArtist(ListArtist L) {
-    Artist* A = L.first;
-
+void printArtist(Artist* A) {
     if (A == nullptr) {
-        cout << "Belum ada artist.\n";
-    }
-
-    while (A != nullptr) {
-        cout << "\nNama Artist: " << A->nama << endl;
-        A = A->next;
+        cout << "Artist tidak ditemukan." << endl;
+    } else {
+        cout << "Nama Artist: " << A->nama << endl;
     }
 }
 
-void printLagu(Album* B) {
+void printAlbum(Album* B) {
     if (B == nullptr) {
-        cout << "Album tidak ditemukan.\n";
-        return;
-    }
-
-    Lagu* C = B->firstLagu;
-
-    if (C == nullptr) {
-        cout << "Belum ada lagu.\n";
-        return;
-    }
-
-    while (C != nullptr) {
-        cout << "Judul Lagu: " << C->judul << endl;
-        cout << "Durasi: " << C->durasi / 60 << " menit "
-             << C->durasi % 60 << " detik" << endl;
-        cout << "Jumlah Putar: " << C->jumlahPutar << endl;
-        C = C->next;
-    }
-}
-
-void printAlbum(Artist* A) {
-    if (A == nullptr) {
-        cout << "Artist tidak ditemukan.\n";
-        return;
-    }
-
-    Album* B = A->firstAlbum;
-
-    cout << "\nArtist: " << A->nama << endl;
-
-    if (B == nullptr) {
-        cout << "Belum ada album.\n";
-        return;
-    }
-
-    while (B != nullptr) {
-        cout << "\nJudul Album: " << B->judul << endl;
+        cout << "Album tidak ditemukan." << endl;
+    } else {
+        cout << "Judul Album: " << B->judul << endl;
         cout << "Tahun: " << B->tahun << endl;
-        cout << "Daftar Lagu:\n";
-        printLagu(B);
-        B = B->next;
+
+        Lagu* C = B->firstLagu;
+
+        if (C == nullptr) {
+            cout << "Belum ada lagu." << endl;
+        } else {
+            cout << "Daftar Lagu:" << endl;
+
+            while (C != nullptr) {
+                cout << "Judul: " << C->judul << endl;
+                cout << "Genre: " << C->genre << endl;
+                cout << "Durasi: " << C->durasi << " menit" << endl;
+                cout << "Jumlah Putar: " << C->jumlahPutar << endl;
+                cout << "--------------------" << endl;
+
+                C = C->next;
+            }
+        }
+    }
+}
+
+void printLagu(Lagu* C) {
+    if (C == nullptr) {
+        cout << "Lagu tidak ditemukan." << endl;
+    } else {
+        cout << "Judul Lagu: " << C->judul << endl;
+        cout << "Genre: " << C->genre << endl;
+        cout << "Durasi: " << C->durasi << " menit" << endl;
+        cout << "Jumlah Putar: " << C->jumlahPutar << endl;
     }
 }
 
@@ -294,18 +281,17 @@ void printAll(ListArtist L) {
     Artist* A = L.first;
 
     if (A == nullptr) {
-        cout << "Belum ada artist.\n";
-        return;
+        cout << "Data musik masih kosong." << endl;
     }
 
     while (A != nullptr) {
-        cout << "\n================================\n";
+        cout << "\n================================" << endl;
         cout << "Artist: " << A->nama << endl;
 
         Album* B = A->firstAlbum;
 
         if (B == nullptr) {
-            cout << "Belum ada album.\n";
+            cout << "Belum memiliki album." << endl;
         }
 
         while (B != nullptr) {
@@ -315,14 +301,15 @@ void printAll(ListArtist L) {
             Lagu* C = B->firstLagu;
 
             if (C == nullptr) {
-                cout << "Belum ada lagu.\n";
+                cout << "Belum memiliki lagu." << endl;
             }
 
             while (C != nullptr) {
                 cout << "  Lagu: " << C->judul << endl;
-                cout << "  Durasi: " << C->durasi / 60
-                     << " menit " << C->durasi % 60 << " detik\n";
+                cout << "  Genre: " << C->genre << endl;
+                cout << "  Durasi: " << C->durasi << " menit" << endl;
                 cout << "  Jumlah Putar: " << C->jumlahPutar << endl;
+
                 C = C->next;
             }
 
@@ -332,20 +319,21 @@ void printAll(ListArtist L) {
         A = A->next;
     }
 }
+
 void menuArtist(ListArtist &L) {
     int pilihan;
     string nama;
 
     do {
-        cout << "\n===== MENU ARTIST =====\n";
-        cout << "1. Tambah Artist\n";
-        cout << "2. Cari Artist\n";
-        cout << "3. Hapus Artist\n";
-        cout << "4. Tampilkan Artist\n";
-        cout << "0. Kembali\n";
+        cout << "\n===== MENU ARTIST =====" << endl;
+        cout << "1. Tambah Artist" << endl;
+        cout << "2. Cari Artist" << endl;
+        cout << "3. Hapus Artist" << endl;
+        cout << "4. Tampilkan Artist" << endl;
+        cout << "0. Kembali" << endl;
         cout << "Pilihan: ";
         cin >> pilihan;
-        cin.ignore(1000, '\n');
+        cin.ignore();
 
         if (pilihan == 1) {
             cout << "Nama Artist: ";
@@ -353,30 +341,35 @@ void menuArtist(ListArtist &L) {
 
             if (findArtist(L, nama) == nullptr) {
                 insertArtist(L, createArtist(nama));
-                cout << "Artist berhasil ditambahkan.\n";
+                cout << "Artist berhasil ditambahkan." << endl;
             } else {
-                cout << "Artist sudah terdaftar.\n";
+                cout << "Artist sudah tersedia." << endl;
             }
+
         } else if (pilihan == 2) {
             cout << "Nama Artist yang dicari: ";
             getline(cin, nama);
+            printArtist(findArtist(L, nama));
 
-            Artist* A = findArtist(L, nama);
-
-            if (A != nullptr) {
-                cout << "Artist ditemukan: " << A->nama << endl;
-                printAlbum(A);
-            } else {
-                cout << "Artist tidak ditemukan.\n";
-            }
         } else if (pilihan == 3) {
             cout << "Nama Artist yang dihapus: ";
             getline(cin, nama);
             deleteArtist(L, nama);
+
         } else if (pilihan == 4) {
-            printArtist(L);
+            Artist* A = L.first;
+
+            if (A == nullptr) {
+                cout << "Data Artist masih kosong." << endl;
+            }
+
+            while (A != nullptr) {
+                printArtist(A);
+                A = A->next;
+            }
+
         } else if (pilihan != 0) {
-            cout << "Pilihan tidak valid.\n";
+            cout << "Pilihan tidak valid." << endl;
         }
 
     } while (pilihan != 0);
@@ -389,15 +382,15 @@ void menuAlbum(ListArtist &L) {
     string judul;
 
     do {
-        cout << "\n===== MENU ALBUM =====\n";
-        cout << "1. Tambah Album\n";
-        cout << "2. Cari Album\n";
-        cout << "3. Hapus Album\n";
-        cout << "4. Tampilkan Album Artist\n";
-        cout << "0. Kembali\n";
+        cout << "\n===== MENU ALBUM =====" << endl;
+        cout << "1. Tambah Album" << endl;
+        cout << "2. Cari Album" << endl;
+        cout << "3. Hapus Album" << endl;
+        cout << "4. Tampilkan Album" << endl;
+        cout << "0. Kembali" << endl;
         cout << "Pilihan: ";
         cin >> pilihan;
-        cin.ignore(1000, '\n');
+        cin.ignore();
 
         if (pilihan == 1) {
             cout << "Nama Artist: ";
@@ -412,42 +405,31 @@ void menuAlbum(ListArtist &L) {
                 if (findAlbum(A, judul) == nullptr) {
                     cout << "Tahun Album: ";
                     cin >> tahun;
-                    cin.ignore(1000, '\n');
+                    cin.ignore();
 
                     insertAlbum(A, createAlbum(judul, tahun));
-                    cout << "Album berhasil ditambahkan.\n";
+                    cout << "Album berhasil ditambahkan." << endl;
                 } else {
-                    cout << "Album sudah terdaftar pada Artist tersebut.\n";
+                    cout << "Album sudah tersedia pada Artist tersebut." << endl;
                 }
             } else {
-                cout << "Artist tidak ditemukan.\n";
+                cout << "Artist tidak ditemukan." << endl;
             }
+
         } else if (pilihan == 2) {
-            cout << "Judul Album yang dicari: ";
-            getline(cin, judul);
+            cout << "Nama Artist: ";
+            getline(cin, namaArtist);
 
-            Artist* A = L.first;
-            bool ditemukan = false;
+            Artist* A = findArtist(L, namaArtist);
 
-            while (A != nullptr) {
-                Album* B = findAlbum(A, judul);
-
-                if (B != nullptr) {
-                    cout << "\nAlbum ditemukan.\n";
-                    cout << "Judul Album: " << B->judul << endl;
-                    cout << "Artist: " << A->nama << endl;
-                    cout << "Tahun: " << B->tahun << endl;
-                    cout << "Daftar Lagu:\n";
-                    printLagu(B);
-                    ditemukan = true;
-                }
-
-                A = A->next;
+            if (A != nullptr) {
+                cout << "Judul Album yang dicari: ";
+                getline(cin, judul);
+                printAlbum(findAlbum(A, judul));
+            } else {
+                cout << "Artist tidak ditemukan." << endl;
             }
 
-            if (!ditemukan) {
-                cout << "Album tidak ditemukan.\n";
-            }
         } else if (pilihan == 3) {
             cout << "Nama Artist: ";
             getline(cin, namaArtist);
@@ -459,16 +441,33 @@ void menuAlbum(ListArtist &L) {
                 getline(cin, judul);
                 deleteAlbum(A, judul);
             } else {
-                cout << "Artist tidak ditemukan.\n";
+                cout << "Artist tidak ditemukan." << endl;
             }
+
         } else if (pilihan == 4) {
             cout << "Nama Artist: ";
             getline(cin, namaArtist);
 
             Artist* A = findArtist(L, namaArtist);
-            printAlbum(A);
+
+            if (A != nullptr) {
+                Album* B = A->firstAlbum;
+
+                if (B == nullptr) {
+                    cout << "Artist belum memiliki album." << endl;
+                }
+
+                while (B != nullptr) {
+                    printAlbum(B);
+                    cout << "--------------------" << endl;
+                    B = B->next;
+                }
+            } else {
+                cout << "Artist tidak ditemukan." << endl;
+            }
+
         } else if (pilihan != 0) {
-            cout << "Pilihan tidak valid.\n";
+            cout << "Pilihan tidak valid." << endl;
         }
 
     } while (pilihan != 0);
@@ -476,23 +475,23 @@ void menuAlbum(ListArtist &L) {
 
 void menuLagu(ListArtist &L) {
     int pilihan;
-    int menit;
-    int detik;
+    int durasi;
     int jumlahPutar;
     string namaArtist;
     string judulAlbum;
     string judulLagu;
+    string genre;
 
     do {
-        cout << "\n===== MENU LAGU =====\n";
-        cout << "1. Tambah Lagu\n";
-        cout << "2. Cari Lagu\n";
-        cout << "3. Hapus Lagu\n";
-        cout << "4. Tampilkan Lagu dalam Album\n";
-        cout << "0. Kembali\n";
+        cout << "\n===== MENU LAGU =====" << endl;
+        cout << "1. Tambah Lagu" << endl;
+        cout << "2. Cari Lagu" << endl;
+        cout << "3. Hapus Lagu" << endl;
+        cout << "4. Tampilkan Lagu" << endl;
+        cout << "0. Kembali" << endl;
         cout << "Pilihan: ";
         cin >> pilihan;
-        cin.ignore(1000, '\n');
+        cin.ignore();
 
         if (pilihan == 1) {
             cout << "Nama Artist: ";
@@ -511,61 +510,51 @@ void menuLagu(ListArtist &L) {
                     getline(cin, judulLagu);
 
                     if (findLagu(B, judulLagu) == nullptr) {
+                        cout << "Genre Lagu: ";
+                        getline(cin, genre);
+
                         cout << "Durasi menit: ";
-                        cin >> menit;
-                        cout << "Durasi detik: ";
-                        cin >> detik;
+                        cin >> durasi;
+
                         cout << "Jumlah Putar: ";
                         cin >> jumlahPutar;
-                        cin.ignore(1000, '\n');
+                        cin.ignore();
 
-                        int durasi = menit * 60 + detik;
-
-                        insertLagu(B, createLagu(judulLagu, durasi, jumlahPutar));
-                        cout << "Lagu berhasil ditambahkan.\n";
+                        insertLagu(B, createLagu(judulLagu, genre, durasi, jumlahPutar));
+                        cout << "Lagu berhasil ditambahkan." << endl;
                     } else {
-                        cout << "Lagu sudah ada dalam album tersebut.\n";
+                        cout << "Lagu sudah tersedia pada Album tersebut." << endl;
                     }
                 } else {
-                    cout << "Album tidak ditemukan.\n";
+                    cout << "Album tidak ditemukan." << endl;
                 }
             } else {
-                cout << "Artist tidak ditemukan.\n";
+                cout << "Artist tidak ditemukan." << endl;
             }
+
         } else if (pilihan == 2) {
-            cout << "Judul Lagu yang dicari: ";
-            getline(cin, judulLagu);
+            cout << "Nama Artist: ";
+            getline(cin, namaArtist);
 
-            Artist* A = L.first;
-            bool ditemukan = false;
+            Artist* A = findArtist(L, namaArtist);
 
-            while (A != nullptr) {
-                Album* B = A->firstAlbum;
+            if (A != nullptr) {
+                cout << "Judul Album: ";
+                getline(cin, judulAlbum);
 
-                while (B != nullptr) {
-                    Lagu* C = findLagu(B, judulLagu);
+                Album* B = findAlbum(A, judulAlbum);
 
-                    if (C != nullptr) {
-                        cout << "\nLagu ditemukan.\n";
-                        cout << "Judul Lagu: " << C->judul << endl;
-                        cout << "Album: " << B->judul << endl;
-                        cout << "Artist: " << A->nama << endl;
-                        cout << "Tahun Album: " << B->tahun << endl;
-                        cout << "Durasi: " << C->durasi / 60
-                             << " menit " << C->durasi % 60 << " detik\n";
-                        cout << "Jumlah Putar: " << C->jumlahPutar << endl;
-                        ditemukan = true;
-                    }
-
-                    B = B->next;
+                if (B != nullptr) {
+                    cout << "Judul Lagu yang dicari: ";
+                    getline(cin, judulLagu);
+                    printLagu(findLagu(B, judulLagu));
+                } else {
+                    cout << "Album tidak ditemukan." << endl;
                 }
-
-                A = A->next;
+            } else {
+                cout << "Artist tidak ditemukan." << endl;
             }
 
-            if (!ditemukan) {
-                cout << "Lagu tidak ditemukan.\n";
-            }
         } else if (pilihan == 3) {
             cout << "Nama Artist: ";
             getline(cin, namaArtist);
@@ -583,11 +572,12 @@ void menuLagu(ListArtist &L) {
                     getline(cin, judulLagu);
                     deleteLagu(B, judulLagu);
                 } else {
-                    cout << "Album tidak ditemukan.\n";
+                    cout << "Album tidak ditemukan." << endl;
                 }
             } else {
-                cout << "Artist tidak ditemukan.\n";
+                cout << "Artist tidak ditemukan." << endl;
             }
+
         } else if (pilihan == 4) {
             cout << "Nama Artist: ";
             getline(cin, namaArtist);
@@ -599,12 +589,28 @@ void menuLagu(ListArtist &L) {
                 getline(cin, judulAlbum);
 
                 Album* B = findAlbum(A, judulAlbum);
-                printLagu(B);
+
+                if (B != nullptr) {
+                    Lagu* C = B->firstLagu;
+
+                    if (C == nullptr) {
+                        cout << "Album belum memiliki lagu." << endl;
+                    }
+
+                    while (C != nullptr) {
+                        printLagu(C);
+                        cout << "--------------------" << endl;
+                        C = C->next;
+                    }
+                } else {
+                    cout << "Album tidak ditemukan." << endl;
+                }
             } else {
-                cout << "Artist tidak ditemukan.\n";
+                cout << "Artist tidak ditemukan." << endl;
             }
+
         } else if (pilihan != 0) {
-            cout << "Pilihan tidak valid.\n";
+            cout << "Pilihan tidak valid." << endl;
         }
 
     } while (pilihan != 0);
