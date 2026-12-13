@@ -1,32 +1,32 @@
 #include "music.h"
-#include <iostream>
-
-using namespace std;
 
 int main() {
-    ListArtist listArtist;
+    ListArtist L;
+    createList(L);
+
     int pilihan;
 
-    createListArtist(listArtist);
-
     do {
-        cout << "\n===== MUSIC MANAGEMENT =====\n";
+        cout << "\n================================\n";
+        cout << "       MUSIC MANAGEMENT\n";
+        cout << "================================\n";
         cout << "1. Kelola Artist\n";
         cout << "2. Kelola Album\n";
         cout << "3. Kelola Lagu\n";
         cout << "4. Tampilkan Semua Data\n";
         cout << "0. Keluar\n";
         cout << "Pilihan: ";
-        pilihan = inputAngka();
+        cin >> pilihan;
+        cin.ignore(1000, '\n');
 
         if (pilihan == 1) {
-            menuArtist(listArtist);
+            menuArtist(L);
         } else if (pilihan == 2) {
-            menuAlbum(listArtist);
+            menuAlbum(L);
         } else if (pilihan == 3) {
-            menuLagu(listArtist);
+            menuLagu(L);
         } else if (pilihan == 4) {
-            printArtist(listArtist);
+            printAll(L);
         } else if (pilihan == 0) {
             cout << "Program selesai.\n";
         } else {
