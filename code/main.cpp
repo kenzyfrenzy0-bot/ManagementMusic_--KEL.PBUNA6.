@@ -1,5 +1,5 @@
 
-#include "music.h"
+#include "header.h"
 
 int main() {
     ListArtist L;
